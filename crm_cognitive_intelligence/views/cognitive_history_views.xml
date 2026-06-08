@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_crm_cognitive_history_list" model="ir.ui.view">
+        <field name="name">crm.cognitive.history.list</field>
+        <field name="model">crm.cognitive.history</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="date"/>
+                <field name="profile_id"/>
+                <field name="old_risk_score"/>
+                <field name="new_risk_score"/>
+                <field name="old_category"/>
+                <field name="new_category"/>
+                <field name="change_reason"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_crm_cognitive_history_form" model="ir.ui.view">
+        <field name="name">crm.cognitive.history.form</field>
+        <field name="model">crm.cognitive.history</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <field name="date"/>
+                        <field name="profile_id"/>
+                        <field name="old_risk_score"/>
+                        <field name="new_risk_score"/>
+                        <field name="old_category"/>
+                        <field name="new_category"/>
+                        <field name="change_reason"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_crm_cognitive_history_search" model="ir.ui.view">
+        <field name="name">crm.cognitive.history.search</field>
+        <field name="model">crm.cognitive.history</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="profile_id"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_profile" string="Perfil" context="{'group_by': 'profile_id'}"/>
+                    <filter name="group_date" string="Fecha" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_crm_cognitive_history" model="ir.actions.act_window">
+        <field name="name">Historial</field>
+        <field name="res_model">crm.cognitive.history</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_crm_cognitive_history_search"/>
+    </record>
+</odoo>

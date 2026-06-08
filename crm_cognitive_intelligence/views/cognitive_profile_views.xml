@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_crm_cognitive_profile_list" model="ir.ui.view">
+        <field name="name">crm.cognitive.profile.list</field>
+        <field name="model">crm.cognitive.profile</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="risk_level == 'critical'" decoration-warning="risk_level == 'high'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="lead_id"/>
+                <field name="user_id"/>
+                <field name="team_id"/>
+                <field name="risk_score"/>
+                <field name="purchase_score"/>
+                <field name="engagement_score"/>
+                <field name="fatigue_score"/>
+                <field name="risk_level"/>
+                <field name="commercial_category"/>
+                <field name="next_best_action"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_crm_cognitive_profile_form" model="ir.ui.view">
+        <field name="name">crm.cognitive.profile.form</field>
+        <field name="model">crm.cognitive.profile</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_recalculate_profile" string="Recalcular" type="object" class="btn-primary"/>
+                    <button name="action_create_alert" string="Crear alerta" type="object"/>
+                    <button name="action_create_activity" string="Crear actividad" type="object"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="lead_id"/>
+                            <field name="user_id"/>
+                            <field name="team_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="risk_score"/>
+                            <field name="purchase_score"/>
+                            <field name="engagement_score"/>
+                            <field name="fatigue_score"/>
+                            <field name="risk_level"/>
+                            <field name="commercial_category"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="next_best_action"/>
+                        <field name="explanation"/>
+                    </group>
+                    <notebook>
+                        <page string="Alertas"><field name="alert_ids"/></page>
+                        <page string="Historial"><field name="history_ids" readonly="1"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_crm_cognitive_profile_search" model="ir.ui.view">
+        <field name="name">crm.cognitive.profile.search</field>
+        <field name="model">crm.cognitive.profile</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="lead_id"/>
+                <field name="user_id"/>
+                <filter name="high_risk" string="Riesgo alto" domain="[('risk_level', 'in', ['high', 'critical'])]"/>
+                <filter name="high_potential" string="Alto potencial" domain="[('commercial_category', '=', 'high_potential')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_risk" string="Riesgo" context="{'group_by': 'risk_level'}"/>
+                    <filter name="group_user" string="Comercial" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_team" string="Equipo" context="{'group_by': 'team_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_crm_cognitive_profile_kanban" model="ir.ui.view">
+        <field name="name">crm.cognitive.profile.kanban</field>
+        <field name="model">crm.cognitive.profile</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="risk_score"/>
+                <field name="purchase_score"/>
+                <field name="next_best_action"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="name"/></strong>
+                            <div>Riesgo: <field name="risk_score"/></div>
+                            <div>Compra: <field name="purchase_score"/></div>
+                            <div><field name="next_best_action"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_crm_cognitive_profile" model="ir.actions.act_window">
+        <field name="name">Perfiles Cognitivos</field>
+        <field name="res_model">crm.cognitive.profile</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_crm_cognitive_profile_search"/>
+    </record>
+</odoo>

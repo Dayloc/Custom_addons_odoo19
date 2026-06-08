@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="crm_cognitive_intelligence.CognitiveDashboard">
+        <div class="o_crm_cognitive_dashboard">
+            <div class="cci_topbar">
+                <div>
+                    <h1>CRM Cognitivo</h1>
+                    <p>Inteligencia comercial accionable sobre clientes y oportunidades.</p>
+                </div>
+                <div class="cci_actions">
+                    <button class="btn btn-secondary" t-on-click="loadData">Recalcular vista</button>
+                    <button class="btn btn-primary" t-on-click="openProfiles">Perfiles</button>
+                </div>
+            </div>
+
+            <t t-if="state.loading">
+                <div class="cci_loading">Cargando inteligencia comercial...</div>
+            </t>
+            <t t-else="">
+                <section class="cci_kpis">
+                    <div class="cci_card"><span>Perfiles</span><strong t-esc="state.data.kpis.profiles || 0"/></div>
+                    <div class="cci_card"><span>Alertas activas</span><strong t-esc="state.data.kpis.active_alerts || 0"/></div>
+                    <div class="cci_card cci_risk_high"><span>Riesgo alto</span><strong t-esc="state.data.kpis.high_risk || 0"/></div>
+                    <div class="cci_card cci_risk_low"><span>Alto potencial</span><strong t-esc="state.data.kpis.high_potential || 0"/></div>
+                </section>
+
+                <section class="cci_grid">
+                    <div class="cci_panel">
+                        <div class="cci_panel_header">
+                            <h2>Clientes en riesgo</h2>
+                            <button class="btn btn-link" t-on-click="openProfiles">Ver todos</button>
+                        </div>
+                        <t t-foreach="state.data.risk_customers" t-as="profile" t-key="profile.id">
+                            <div class="cci_row">
+                                <div>
+                                    <strong t-esc="profile.name"/>
+                                    <span t-esc="profile.next_best_action"/>
+                                </div>
+                                <div class="cci_score" t-att-class="'cci_score cci_' + profile.risk_level" t-esc="profile.risk_score"/>
+                                <button class="btn btn-sm btn-secondary" t-on-click="() => this.createActivity(profile.id)">Actividad</button>
+                                <button class="btn btn-sm btn-primary" t-on-click="() => this.recalculate(profile.id)">Recalcular</button>
+                            </div>
+                        </t>
+                        <div t-if="!state.data.risk_customers.length" class="cci_empty">No hay clientes con riesgo alto.</div>
+                    </div>
+
+                    <div class="cci_panel">
+                        <div class="cci_panel_header"><h2>Oportunidades recomendadas</h2></div>
+                        <t t-foreach="state.data.recommended_opportunities" t-as="profile" t-key="profile.id">
+                            <div class="cci_row">
+                                <div>
+                                    <strong t-esc="profile.name"/>
+                                    <span t-esc="profile.lead || profile.partner"/>
+                                </div>
+                                <div class="cci_score cci_low" t-esc="profile.purchase_score"/>
+                            </div>
+                        </t>
+                        <div t-if="!state.data.recommended_opportunities.length" class="cci_empty">Aun no hay oportunidades recomendadas.</div>
+                    </div>
+                </section>
+
+                <section class="cci_grid cci_grid_three">
+                    <div class="cci_panel">
+                        <div class="cci_panel_header">
+                            <h2>Alertas activas</h2>
+                            <button class="btn btn-link" t-on-click="openAlerts">Abrir</button>
+                        </div>
+                        <t t-foreach="state.data.active_alerts" t-as="alert" t-key="alert.id">
+                            <div class="cci_alert">
+                                <div>
+                                    <strong t-esc="alert.name"/>
+                                    <span t-esc="alert.recommended_action"/>
+                                </div>
+                                <button class="btn btn-sm btn-primary" t-on-click="() => this.resolveAlert(alert.id)">Resolver</button>
+                            </div>
+                        </t>
+                        <div t-if="!state.data.active_alerts.length" class="cci_empty">Sin alertas activas.</div>
+                    </div>
+
+                    <div class="cci_panel">
+                        <h2>Alertas por prioridad</h2>
+                        <div class="cci_bars">
+                            <t t-foreach="['critical', 'high', 'medium', 'low']" t-as="priority" t-key="priority">
+                                <div class="cci_bar_line">
+                                    <span t-esc="priority"/>
+                                    <div><i t-att-style="'width:' + Math.min((state.data.alerts_by_priority[priority] || 0) * 12, 100) + '%'"/></div>
+                                    <strong t-esc="state.data.alerts_by_priority[priority] || 0"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <div class="cci_panel">
+                        <h2>Acciones recomendadas</h2>
+                        <t t-foreach="state.data.recommended_actions" t-as="item" t-key="item.label">
+                            <div class="cci_action_item">
+                                <strong t-esc="item.label"/>
+                                <span t-esc="item.action"/>
+                            </div>
+                        </t>
+                        <div t-if="!state.data.recommended_actions.length" class="cci_empty">Sin acciones pendientes.</div>
+                    </div>
+                </section>
+            </t>
+        </div>
+    </t>
+</templates>

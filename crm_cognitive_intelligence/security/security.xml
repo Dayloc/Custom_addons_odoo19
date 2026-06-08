@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="group_crm_cognitive_user" model="res.groups">
+        <field name="name">CRM Cognitivo Usuario</field>
+    </record>
+
+    <record id="group_crm_cognitive_manager" model="res.groups">
+        <field name="name">CRM Cognitivo Manager</field>
+        <field name="implied_ids" eval="[(4, ref('crm_cognitive_intelligence.group_crm_cognitive_user'))]"/>
+    </record>
+</odoo>

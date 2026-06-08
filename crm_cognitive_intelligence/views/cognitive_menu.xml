@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_crm_cognitive_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">crm_cognitive_intelligence.dashboard</field>
+    </record>
+
+    <menuitem id="menu_crm_cognitive_root" name="CRM Cognitivo" sequence="25" groups="crm_cognitive_intelligence.group_crm_cognitive_user"/>
+    <menuitem id="menu_crm_cognitive_dashboard" name="Dashboard" parent="menu_crm_cognitive_root" action="action_crm_cognitive_dashboard" sequence="1"/>
+    <menuitem id="menu_crm_cognitive_profiles" name="Perfiles Cognitivos" parent="menu_crm_cognitive_root" action="action_crm_cognitive_profile" sequence="10"/>
+    <menuitem id="menu_crm_cognitive_alerts" name="Alertas" parent="menu_crm_cognitive_root" action="action_crm_cognitive_alert" sequence="20"/>
+    <menuitem id="menu_crm_cognitive_rules" name="Reglas" parent="menu_crm_cognitive_root" action="action_crm_cognitive_rule" sequence="30" groups="crm_cognitive_intelligence.group_crm_cognitive_manager"/>
+    <menuitem id="menu_crm_cognitive_history" name="Historial" parent="menu_crm_cognitive_root" action="action_crm_cognitive_history" sequence="40"/>
+    <menuitem id="menu_crm_cognitive_config" name="Configuracion" parent="menu_crm_cognitive_root" sequence="90" groups="crm_cognitive_intelligence.group_crm_cognitive_manager"/>
+</odoo>

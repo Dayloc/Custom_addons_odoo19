@@ -1,0 +1,30 @@
+{
+    "name": "CRM Cognitive Intelligence",
+    "summary": "Capa de inteligencia comercial para CRM con dashboard OWL.",
+    "version": "18.0.1.0.0",
+    "category": "Sales/CRM",
+    "author": "Tubo Paris",
+    "license": "LGPL-3",
+    "depends": ["crm", "mail", "base_automation", "calendar", "contacts"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "data/cron.xml",
+        "views/cognitive_profile_views.xml",
+        "views/cognitive_alert_views.xml",
+        "views/cognitive_rule_views.xml",
+        "views/cognitive_history_views.xml",
+        "views/cognitive_menu.xml",
+        "views/crm_lead_views.xml",
+        "views/res_partner_views.xml",
+    ],
+    "assets": {
+        "web.assets_backend": [
+            "crm_cognitive_intelligence/static/src/js/cognitive_dashboard/cognitive_dashboard.js",
+            "crm_cognitive_intelligence/static/src/js/cognitive_dashboard/cognitive_dashboard.xml",
+            "crm_cognitive_intelligence/static/src/scss/cognitive_dashboard.scss",
+        ],
+    },
+    "application": True,
+    "installable": True,
+}
